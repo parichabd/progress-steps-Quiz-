@@ -1,0 +1,154 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f6f7fb;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.steps {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.steps .circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid black;
+  font-size: 18px;
+  font-weight: 500;
+  color: black;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.steps .circle.active {
+  border-color: #4070f4;
+  color: #4070f4;
+}
+
+.steps .progress-bar {
+  position: absolute;
+  height: 3px;
+  width: 100%;
+  background: black;
+  z-index: -1;
+}
+
+.steps .progress-bar .indicator {
+  position: absolute;
+  height: 100%;
+  width: 0%;
+  background: #4070f4;
+  transition: all 0.3s ease;
+}
+
+.question-box {
+  background: #fff;
+  padding: 15px;
+  border-radius: 8px;
+  width: 100%;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  min-height: 70px;
+}
+
+.options-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.options-box button {
+  padding: 8px 12px;
+  font-size: 16px;
+  border-radius: 6px;
+  border: 1px solid #4070f4;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.options-box button:hover {
+  background: #4070f4;
+  color: #fff;
+}
+
+.correct {
+  background-color: #45dc37 !important;
+  color: #fff;
+}
+
+.wrong {
+  background-color: #f44336 !important;
+  color: #fff;
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+
+.buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.buttons button {
+  padding: 8px 25px;
+  background: #4070f4;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s linear;
+}
+
+.buttons button:disabled {
+  background: #87a5f8;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .steps {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .steps .progress-bar {
+    display: none;
+  }
+}
